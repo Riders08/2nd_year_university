@@ -8,7 +8,9 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <math.h>
+#ifndef M_PI
 #define M_PI   3.14159265358979323846   /* pi */
+#endif /*M_PI*/
 
 
 struct complex {
@@ -52,7 +54,7 @@ double get_modulo(complex_t *p_c){
     if(p_c==NULL){
         exit(EXIT_FAILURE);
     }
-    return sqrt((p_c->real*p_c->real)+(p_c->imaginary*p_c->imaginary));/*a vérifier*/
+    return sqrt(pow(p_c->real,2)+pow(p_c->imaginary,2));/*a vérifier*/
 }
 
 //Returns the argument of the complex pointed by p_c
@@ -61,7 +63,7 @@ double get_argument(complex_t *p_c){
     if(p_c==NULL){
         exit(EXIT_FAILURE);
     }
-    return -M_PI+atan(p_c->imaginary/p_c->real);
+    return -M_PI+atan2(p_c->imaginary,p_c->real);
 }
 
 //Sets the real part of the complex number referenced by p_c without changing it's imaginary part
@@ -73,7 +75,7 @@ void set_real(complex_t * p_c, double value){
 //Sets the imaginary part of the complex number referenced by p_c without changing it's real part
 //TO DO
 void set_imaginary(complex_t * p_c, double value){
-         p_c->imaginary = value;
+    p_c->imaginary = value;
 }
 
 //Sets the modulo part of the complex number referenced by p_c without changing it's argument part
@@ -82,10 +84,12 @@ void set_modulo(complex_t * p_c, double value){
     if(p_c==NULL){
         exit(EXIT_FAILURE);
     }
-    double argument = atan2(p_c->imaginary, p_c->real);
-    p_c->real= value * cos(argument);
-    p_c->imaginary= value * sin(argument);
+    double modulo=get_modulo(p_c);
+    set_real(p_c,get_real(p_c)*value/modulo);
+    set_imaginary(p_c,get_imaginary(p_c)*value/modulo);
 }
+
+
 
 //Sets the argument part of the complex number referenced by p_c without changing it's modulo part
 //TO DO
@@ -94,8 +98,8 @@ void set_argument(complex_t * p_c, double value){
         exit(EXIT_FAILURE);
     }
     double modulo=get_modulo(p_c);
-    p_c->real= modulo * cos(value);
-    p_c->imaginary= modulo * sin(value);
+    set_real(p_c,modulo*cos(value));
+    set_imaginary(p_c,modulo*sin(value));
 }
 
 //Display the complex pointed by p_c in the following format real +img i
@@ -110,6 +114,8 @@ void display_complex(complex_t *p_c){
         printf("%2lf+%2lfi\n",get_real(p_c),get_imaginary(p_c));
     }
 }
+
+
 
 //Returns True if the complex pointed by p_c1 and the complex pointed by p_c2 are equal, False otherwise
 //TO DO
@@ -163,7 +169,7 @@ int main() {
     printf("p_c1 : %lf + i %lf\n", get_real(p_c1),get_imaginary(p_c1));
     printf("p_c1 : (%lf, %lf)\n", get_modulo(p_c1),get_argument(p_c1));
     
-    complex_t * p_c2 = new_complex(0, 0);
+    complex_t * p_c2 = new_complex(5,4);
     set_modulo(p_c2,2.4);
     set_argument(p_c2,3.1);
     printf("p_c2 : %lf + i %lf\n", get_real(p_c2),get_imaginary(p_c2));
@@ -182,3 +188,4 @@ int main() {
     
     return EXIT_SUCCESS;
 }
+

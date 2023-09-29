@@ -28,8 +28,20 @@ def TousDifferents(L):
 
 # Codage de n comme séquence binaire de longueur k
 def EntierVersBinaire(k,n):
+    liste=[0 for i in range(k)]
+    for i in range(k-1,-1,-1):
+        if 2**i%2==0:
+            liste[i-1]=1
+            n-=2**i
+        else:
+            liste[len(liste)-1]=0
+        print(liste)
+        i+=1
+        
     return None
-
+    
+print(EntierVersBinaire(4,10))
+"""
 # Décodage: à partir de la séquence binaire, retrouver n
 # NOTE: on n'a pas besoin de calculs de puissances
 def BinaireVersEntier(t):
@@ -179,3 +191,4 @@ print("\n\nExercice 2: parties d'un ensemble")
 
 print("\n\nExercice 3: permutations")
 #...
+"""

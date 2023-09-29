@@ -10,6 +10,7 @@ int main(int argc, char*argv[]) {
     if (argc != 2){
         usage(argv[0]);
     }
+    
     int* tab;
     int* tab2;
     int size = atoi(argv[1]);

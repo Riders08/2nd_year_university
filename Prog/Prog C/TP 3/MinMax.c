@@ -4,7 +4,7 @@
 typedef struct resminmax{
     int min;
     int max;
-}resminmax;
+}resminmax_t;
 
 void test_P(void *test){
     if(test==NULL){
@@ -13,22 +13,18 @@ void test_P(void *test){
     }
 }
 
-void * malloc(size_t size){
+void * me_malloc(size_t size){
     void * p=malloc(size);
     if(p==NULL){
         fprintf(stderr,"Erreur d'argument!\n");
-        return EXIT_FAILURE;
+        exit(EXIT_FAILURE);
     }
-
+    return p;
 }
 
-resminmax *minMax2(int *t, unsigned int n){
+resminmax_t *minMax2(int *t, unsigned int n){
     test_P(t);
-    resminmax *vecteur2=malloc(sizeof(resminmax));
-    if (vecteur2 == NULL) {
-        fprintf(stderr, "not enough memory!\n");
-        return EXIT_FAILURE;
-    }
+    resminmax_t *vecteur2=(resminmax_t*) malloc(n * sizeof(int));
     int min=t[0];
     int max=t[0];
     for(unsigned int i=0;i<n;i++){
@@ -47,11 +43,7 @@ resminmax *minMax2(int *t, unsigned int n){
 
 int *minMax1(int *t, unsigned int n){
     test_P(t);
-    int *vecteur=malloc(2*sizeof(int));
-    if (vecteur == NULL) {
-        fprintf(stderr, "not enough memory!\n");
-        return EXIT_FAILURE;
-    }
+    int *vecteur=me_malloc(2*sizeof(int));
     int min=t[0];
     int max=t[0];
     for(unsigned int i=0;i<n;i++){
@@ -67,12 +59,26 @@ int *minMax1(int *t, unsigned int n){
     return vecteur; 
 }
 
-int main(void){
-    unsigned int n=5;
-    int t[]={8,0,3,4,9};
-    printf("%d\n",minMax1(&t,n));
-    printf("%d\n",minMax2(&t,n));
+
+/*revoir le main*/
+int main(int argc,char * argv []){
+    if(argc!=2){
+        fprintf(stderr,"invalid number argument!\n");
+        exit(EXIT_FAILURE);
+    }
+    unsigned int n=argc-1;
+    int* tab;
+    tab =  (int*) malloc(n * sizeof(int));
+    test_P(tab);
+    for(unsigned int i=0;i<n;i++){
+        tab[i]=atoi(argv[i+1]);
+    }
+
+    printf("%d\n",minMax1(tab,n));
+    printf("%d\n",minMax2(tab,n));
+    free(tab);
     free(vecteur);
     free(vecteur2);
+    tab=NULL;
     return EXIT_SUCCESS;
 }
