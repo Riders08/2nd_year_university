@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "asde_slist.h"
+#include "copy_asde_slist.h"
 
 struct SCell{
     int data;
@@ -29,23 +29,48 @@ SList asde_slist_create_empty(void){
 }
 
 bool asde_slist_isEmpty(SList L){
-    // TO DO
+    if(L==NULL){
+        return true;
+    }
+    return false;
 }
 
 SList asde_slist_next(SList p){
-    // TO DO
+    if(p==NULL){
+        exit(EXIT_FAILURE);
+    }
+    else{
+        return p->next;
+    }
 }
 
 int asde_slist_data(SList p){
-    // TO DO
+    if(p==NULL){
+        exit(EXIT_FAILURE);
+    }
+    else{
+        return p->data;
+    }
 }
 
 SList asde_slist_prepend(SList L, int data){
-    // TO DO
+    SList new_element=(SList)malloc(sizeof(struct SCell));
+    if(new_element==NULL){
+        memoryError();
+    }
+    new_element->data=data;
+    return new_element->next=L;
 }
 
 SList asde_slist_delete_first(SList L){
-    // TO DO
+    if(L==NULL){
+        memoryError();
+    }
+    SList new_list=L;
+    L=L->next;
+    free(new_list);
+    
+    return new_list;
 }
 
 SList asde_slist_insert_after(SList L, SList p, int data){
