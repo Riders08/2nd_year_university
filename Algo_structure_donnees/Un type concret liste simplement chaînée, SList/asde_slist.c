@@ -12,13 +12,13 @@ static void memoryError(void){
     exit(EXIT_FAILURE);
 }
 
-static SList asde_slist_alloc(void){
+/*static SList asde_slist_alloc(void){
     SList p = (SCell*)malloc(sizeof(SCell));
     if (p == NULL)
         memoryError();
     p->next = NULL;
     return p;
-}
+}*/
 
 void asde_slist_free(SList L){
     free(L);
@@ -73,10 +73,11 @@ SList asde_slist_delete_first(SList L){
     return new_list;
 }
 
-SList asde_slist_insert_after(SList L, SList p, int data){
+/*SList asde_slist_insert_after(SList L, SList p, int data){
     // TO DO
 }
 
 SList asde_slist_delete_after(SList L, SList p){
     // TO DO
 }
+*/

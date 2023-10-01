@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "asde_slist.h"
-#include "asde_slist_utilitary_functions.h"
+#include "copy_asde_slist.h"
+#include "copy_asde_slist_utilitary_functions.h"
+#include "asde_slist.c"
 
 int main(void){
     int n = 5;
@@ -15,14 +16,14 @@ int main(void){
     printf("\n");
     
     printf(" resultat de  asde_slist_delete_after(L, L) \n");
-    L = asde_slist_delete_after(L, L);
+    /*L = asde_slist_delete_after(L, L);
     asde_slist_print_intList(L);
     printf("\n");
     
     printf(" resultat de  asde_slist_insert_after(L, L, 1000) \n");
     L = asde_slist_insert_after(L, L, 1000);
     asde_slist_print_intList(L);
-    printf("\n");
+    printf("\n");*/
     
     printf(" resultat de  asde_slist_delete_first(L)\n");
     L = asde_slist_delete_first(L);
