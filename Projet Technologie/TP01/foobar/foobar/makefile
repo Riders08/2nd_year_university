@@ -12,3 +12,6 @@ bar.o : bar.c bar.h
 
 foobar.o : foobar.c foo.h bar.h
 	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm *o *exe helloworld
