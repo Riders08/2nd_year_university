@@ -50,4 +50,35 @@ On observe que dans l'en-tête ICMP de la trame 7 on obtient la valeur 8 pour l'
 10) Voici à quoi ressemble le fichier "http.pcap" sur Wireshark:
 ![](image-11.png)
 
-11) 
+11) On peut voir que dans l'en-tête TCP le port source est égal à "37090" avec le port de destination qui lui est égal à "80". On peut supposer que le flag SYN correspond à la syncronisation entre les deux ports, la machine source (adresse IP 10.0.2.15) souhaite établir une nouvelle connexion TCP avec la machine de destination (adresse IP 208.97.177.124) sur le port 80.
+![](image-13.png)
+
+12) On peut observer que d'une part dans la trame 10, on a la requête GET HTTP qui contient le message envoyé par le client, et que de l'autre on a la trame 12, qui est la réponse du serveur à la requête GET HTTP. On notera que cette réponse redirige vers text.html.
+
+13) Dans la trame 10, l'en-tête de la requête HTTP, contient la requête suivante"GET/HTTP/1.1". On peut observer que:
+* User-Agent= Wge/1.20.1
+* Host= perdu.com
+* Connection= Close
+
+On pourra donc noter que l'user-agent correspond au naviguateur de l'utilisateur qui effectue la requête HTTP, le host correspond au serveur auquel on sera héberger suite à la requête HTTP. Et enfin le Connection, correspond à la connection HTTP qui sera defini suite à la demande HTTP.
+![](image-14.png)
+
+14) Effectivement, on peut voir que à la trame 12, nous avons la réponse à notre requête HTTP GET, qui est positive étant donné que l'on a un code 200 à l'inverse d'un code 404(qui est un code d'erreur).
+![](image-15.png)
+
+15) 
+* On peut voir que dans le champs serveur on a obtenu le contenu "Apache". J'en conclus donc l'on se trouve sur le serveur Apache. 
+![](image-16.png)
+
+* On peut voir que dans le champs content-length est égal à 204. J'en conclus donc que la longueur du contenu est de 204 octets.
+![](image-17.png)
+
+* On peut voir que dans le champs content-type est égal à "text/html". J'en conclus que le type du contenu renvoyé est en HTML.
+![](image-18.png)
+
+16) Effectivement dans la partie "Line-based text data: text/html" on peut voir le contenu de texte HTML que l'on a obtenu suite à la requête GET HTTP envoyer. On peut le voir ci-dessous:
+![](image-19.png)
+![](image-20.png)
+
+17) Voici ce que ça donne lorsque l'on fait suivre les trames TCP de 7 à 16:
+![](image-21.png)
