@@ -1,5 +1,7 @@
 # TP 3
 
+## 1er Partie:
+
 1) Voici le résultat de ma commande "/sbin/ifconfig":
 ![](image.png)
 
@@ -38,6 +40,8 @@ On pourra noter que l'adresse source de la trame 7 est celle de la destination d
 9) On observe que la valeur du champs type dans l'en-tête ICMP est en IPv4, comme nous pouvons le voir ici:
 ![](image-9.png)
 ![](image-10.png)
+
+## 2nd Partie:
 
 10) Voici à quoi ressemble le fichier "http.pcap" sur Wireshark:
 ![](image-11.png)
