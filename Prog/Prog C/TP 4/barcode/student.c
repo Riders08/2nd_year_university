@@ -32,26 +32,38 @@ void freeBarCode(struct barCode b) {
 
 
 void printLine(struct barCode b) {
-  for(unsigned int i=0;i<b.size;i++){
-    if("*"){
-      for(unsigned int j=0;j!=i;j++){
-        printf("*");
-      }
+    if (b.code == NULL || b.size < 3) {
+        fprintf(stderr, "Code barre inexistant\n");
+        exit(EXIT_FAILURE);
     }
-    else{
-      for(unsigned int k=0;k!=i;k++){
-        printf(" ");
-      }
+    for(unsigned int i=0;i<b.size;i++) {
+        if(i % 2 == 0) {
+          for(unsigned int j=0;j<b.code[i];j++) { 
+              printf("*");
+          }
+        } 
+        else{
+          for(unsigned int j=0;j<b.code[i];j++) { 
+              printf(" ");
+          }
+        }
     }
+    printf("\n");
+}
+
+
+
+void printBarCode(struct barCode b, unsigned int h) {
+  if(b.code==NULL || h<=0){
+    fprintf(stderr,"Erreur d'argument(s)!\n");
+    exit(EXIT_FAILURE);
+  }
+  for(unsigned int i=0;i<h;i++){
+    printLine(b);
   }
 }
-
-/*
-void printBarCode(struct barCode b, unsigned int h) {
-
-}
  
-*/
+
 
 /** This main function is given as a sample and can
  * be changed as needed for debugging purpose
