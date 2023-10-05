@@ -8,33 +8,81 @@ struct _slist_t
   struct _slist_t *next;
 };
 
-slist_t *
-slist_append (slist_t *list, size_t value)
-{
-  return NULL;
+slist_t * slist_append (slist_t *list, size_t value){
+  if(list==NULL){
+    slist_t* new_list=malloc(sizeof(slist_t));
+    if(new_list==NULL){
+      new_list->next=value;
+      return NULL;
+    }
+  }
+  slist_t* tmp=list;
+  while(list->next!=NULL){
+    list=list->next;
+  }
+  slist_t* new_list=malloc(sizeof(slist_t));
+  if(new_list==NULL){
+      new_list->next=value;
+      return NULL;
+  }
+  else{
+    new_list->value=value;
+    new_list->next=NULL;
+  }
+  return tmp;
 }
 
-slist_t *
-slist_prepend (slist_t *list, size_t value)
-{
-  return NULL;
+slist_t * slist_prepend (slist_t *list, size_t value){
+  if(list==NULL){
+    slist_t * new_list=malloc(sizeof(slist_t));
+    if(new_list==NULL){
+      new_list->next=value;
+      return NULL;
+    }
+  }
+  slist_t*tmp=list;
+  slist_t* new_list=malloc(sizeof(slist_t));
+  if(new_list==NULL){
+      new_list->next=value;
+      return NULL;
+  }
+  else{
+    new_list->next=value;
+    new_list->value=tmp;
+  }
+  return new_list;
 }
 
-void
-slist_delete (slist_t *list)
-{
+void slist_delete (slist_t *list){
+  while(list->next!=NULL){
+    slist_t* tmp=list->next;
+    free(list);
+    list=tmp;
+  }
 }
 
-size_t
-slist_length (slist_t *list)
-{
-  return 0;
+size_t slist_length (slist_t *list){
+  size_t compteur=0;
+  while(list->next!=NULL){
+    list=list->next;
+    compteur++;
+  }
+  return compteur;
 }
 
-size_t
-slist_get (slist_t *list, size_t index)
-{
-  return 0;
+size_t slist_get (slist_t *list, size_t index){
+  if(list==NULL){
+    return 0;
+  }
+  for(unsigned int i=0;i<index;i++){
+    list=list->next;
+  }
+  if(list->next==NULL){
+    return 0;
+  }
+  else{
+    return list->next;
+  }
 }
 
 size_t
