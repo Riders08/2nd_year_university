@@ -103,3 +103,60 @@ On pourra donc noter que l'user-agent correspond au naviguateur de l'utilisateur
 17) Voici ce que ça donne lorsque l'on fait suivre les trames TCP de 7 à 16:
 
 ![](Image/image-21.png)
+
+
+# TP 4
+
+1) Voici un resumer de la configuration qui est à faire en premier lieu:
+
+![](image.png)
+![](image-1.png)
+![](image-2.png)
+
+2) Voici ce qu'affiche la commande de voisinage de immortal lorsque je ping un lien entre les terminaux grave et opeth
+
+![](image-3.png)
+
+Commande réaliser:
+* "ping 192.168.0.2" dans grave
+* "tcdump -i eth0" dans immortal
+
+3) Voici ce quoi se passe lorsque l'on applique cette commande lors du processus:
+
+![](image-4.png)
+
+## Prise en main de Scapy(youpi haha!)
+
+4) Avant toute chose voilà ce que l'on obtient lorsque tape Scapy3 dans le terminal de "grave" 
+![](image-5.png)
+
+5) Voici ce que l'on obtient à la réalisation de ces commandes :
+![](image-6.png)
+
+6) Voici ce que cela doit donner:
+
+![](image-7.png)
+![](image-8.png)
+
+On créer donc à l'aide de la commande "nano" un fichier python qui réalise exactement le même programme qui celui vu précèdemment.
+
+### Ping avec Scapy
+
+7) Voici ce que m'affiche le resultat du programme compris dans le fichier ping.py:
+
+![](image-9.png)
+
+On notera donc que la commande "sr1(ping)" consiste à retranscrire toutes les informations de la source.
+En resumer, la commande IP(dst) sert à afficher les informations de la destination tandis que la commande "sr1(IP(dst))" renvoie toutes les informations de la source.
+
+8) *Rappeler le fonctionnement du protocole d'ARP!!!*
+
+Nous n'oublions pas que ARP est comme GET c'est à dire une requête et une réponse.
+
+* Voici qui se passe si l'on tente de faire cela sur le terminal "grave":
+![](image-10.png) 
+
+* Cela ne marche pas car grave n'as pas l'adresse physique du broadcast en revanche si l'on fait cela depuis syl par exemple voici ce que l'on obtient:
+![](image-11.png)
+
+* Enfin on peut test cela sur le terminal de "immortal", mais pour cela il faudrait rajouter cela ",iface="eth1""
