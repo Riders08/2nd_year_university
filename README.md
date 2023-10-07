@@ -12,7 +12,8 @@
 
 * TP 01 Récursivité 
 * TP 02 Type abstrait et type concret
-* TP 03 Liste Chaines 
+* TP 03 Liste Chainées 
+* TP 04 Liste Chainées suite
 
 Note: language employée = C
 
@@ -27,12 +28,15 @@ Note: language employée = Python
 * TP 01 Fonctions et bases 
 * TP 02 Intéractivités utilisateurs/machines
 * TP 03 Adresses et pointeurs
+* TP 04 Allocation dynamique 
+* TP 05 Pratique Allocation dynamique
 
 ## Projet technologique
 
 * TP 01 Compilation/décompilation
 * TP 02 Makefile 
 * TP 03 GIT/GITHUB/GITLAB
+* TP 04 CMake
 
 Note: language employée = C
 
@@ -40,3 +44,5 @@ Note: language employée = C
 
 * TP 01 Bases terminal
 * TP 02 Bases terminal
+* TP 03 Protocole et découverte de Wireshark
+* TP 04 Utilisation de Scape
