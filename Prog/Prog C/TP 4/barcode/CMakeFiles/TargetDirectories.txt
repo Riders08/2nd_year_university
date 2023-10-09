@@ -1,0 +1,6 @@
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/barcode/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/barcode/CMakeFiles/edit_cache.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/barcode/CMakeFiles/barcode.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/barcode/CMakeFiles/exoFinal.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/barcode/CMakeFiles/exo1.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/barcode/CMakeFiles/exo0.dir

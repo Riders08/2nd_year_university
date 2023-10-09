@@ -1,0 +1,1 @@
+/usr/bin/cc -std=c99 -g -Wall  -rdynamic CMakeFiles/exoFinal.dir/student.c.o  -o exoFinal 
