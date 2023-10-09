@@ -23,5 +23,11 @@ add_custom_target(barcode)
 add_dependencies(barcode exo0 exo1 exoFinal)
 
 #Ajout nécessaires au bon fonctionnement de l'exécutable principal
-target_link_libraries(barcode m)
+#target_link_libraries(barcode m)
+
+#Ajout de police autorisée
+#(principal problème chez moi et pas oubligatoire(marche même si je le met pas))
+#COTE POSITIF = PAS BESOIN DE "target_link_libraries"
+cmake_policy(SET CMP0039 NEW)
+
 
