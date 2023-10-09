@@ -1,0 +1,5 @@
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Projet Technologie/TP04/tsp/CMakeFiles/edit_cache.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Projet Technologie/TP04/tsp/CMakeFiles/TSP.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Projet Technologie/TP04/tsp/CMakeFiles/solve.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Projet Technologie/TP04/tsp/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Projet Technologie/TP04/tsp/CMakeFiles/convert.dir
