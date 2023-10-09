@@ -1,0 +1,2 @@
+/usr/bin/ar qc liblib_foobar.a  CMakeFiles/lib_foobar.dir/foo.c.o CMakeFiles/lib_foobar.dir/bar.c.o
+/usr/bin/ranlib liblib_foobar.a

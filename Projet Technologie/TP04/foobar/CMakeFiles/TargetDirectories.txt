@@ -1,0 +1,4 @@
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Projet Technologie/TP04/foobar/CMakeFiles/edit_cache.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Projet Technologie/TP04/foobar/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Projet Technologie/TP04/foobar/CMakeFiles/foobar.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Projet Technologie/TP04/foobar/CMakeFiles/lib_foobar.dir
