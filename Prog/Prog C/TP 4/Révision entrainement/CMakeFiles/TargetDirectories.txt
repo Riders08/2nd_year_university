@@ -1,0 +1,8 @@
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles/edit_cache.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles/revision_struct.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles/summean.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles/revision_adresse.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles/revision_all_theme.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles/revision_pointeur.dir
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles/lib_revision.dir

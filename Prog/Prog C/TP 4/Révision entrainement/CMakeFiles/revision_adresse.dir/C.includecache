@@ -1,0 +1,16 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/revision2.c
+stdlib.h
+-
+stdio.h
+-
+stdbool.h
+-
+

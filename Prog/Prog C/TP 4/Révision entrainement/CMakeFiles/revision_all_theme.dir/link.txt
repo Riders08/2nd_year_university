@@ -1,0 +1,1 @@
+/usr/bin/cc   -rdynamic CMakeFiles/revision_all_theme.dir/revision4.c.o  -o revision_all_theme 
