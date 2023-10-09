@@ -11,11 +11,21 @@ def facto(n):
     return n*facto(n-1)
 
 def binomial(n,k):
-    return facto(n)//facto(k)//facto(n-k)
+    if (n==0):
+        print("erreur d'argument !\n")
+        return 0
+    elif (k<=0 or k>n):
+        print("erreur d'argument !\n")
+        return -1
+    else:
+        return facto(n)//facto(k)*facto(n-k)
 
 # nombres de Catalan
 def Catalan(n):
-    return facto(2*n)//facto(n)//facto(n+1)
+    if(n==0 or n<0):
+        print("erreur d'argument !\n")
+        return 0
+    return facto(2*n)//facto(n)*facto(n+1)
 
 # Toutes sequences binaires de longueur k (récursive)
 def ToutesSequencesBinaires(k):
@@ -87,7 +97,20 @@ def NbPointsFixes(s):
 # si s(i)>i et s(s(i))=i
 # Attention au décalage entre indices et valeurs
 def Nb2Cycles(s):
-    return None
+    longueur=len(s)
+    compteur=0
+    for i in range(longueur):
+        if(s[i]>i and s[s[i]]==i):
+            compteur+=1
+        else:
+            compteur=compteur
+    return compteur
+
+s = (3, 2, 1, 0)
+count = Nb2Cycles(s)
+print("Nombre de cycles de longueur 2 :", count)
+
+print("======================================\n")
 
 ### Code pour compter les 2-cycles dans toutes les permutations
 ### de longueur n
@@ -99,18 +122,38 @@ def Nb2Cycles(s):
 #     print("Longueur %d: %d permutations, %d 2-cycles"%(n,len(L),cpt))
 
 ## 2.1.2: cycles de longueur autre
-
 # Longueur du cycle contenant i
 # s(i), c'est s[i-1] à cause du décalage des indices
 # Idée: itérer la fonction représentée par s, jusqu'à revenir en i
-def LongueurCycle(s,i):
-    return None
+"""
+def LongueurCycle(s, i):
+    if i < 1 or i > len(s):
+        return 0
+    position_i = s.index(i)  
+    cycle = 0
+
+    while True:
+        i = s[position_i]  # Prenez l'élément à la position
+        position_i = i - 1  # Décalage dû à l'indexation
+        cycle += 1
+        if i == i:
+            return 0
+    return cycle
+
 
 # La liste retournée donne, pour chaque entier de 1 à n (les longueurs
 # possibles de cycles), le nombre de permutations de taille n où 1 est
 # dans un cycle de cette longueur
 def Longueurs(n):
-    return None
+    liste=[0]*n
+    for i in ToutesPermutations(n):
+        cycle = LongueurCycle(s, 1)
+        liste[cycle - 1] += 1
+    return liste
+
+n=6
+test=Longueurs(n)
+print(test)"""
 
 #### Exercice 2.2: mots de Dyck
 
