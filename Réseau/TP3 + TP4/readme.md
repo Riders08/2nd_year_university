@@ -160,3 +160,15 @@ Nous n'oublions pas que ARP est comme GET c'est à dire une requête et une rép
 ![](image-11.png)
 
 * Enfin on peut test cela sur le terminal de "immortal", mais pour cela il faudrait rajouter cela ",iface="eth1""
+
+## UDP
+
+9) Voici divers captures d'écran qui retrace les différentes chose à faire lors de cette activité:
+* ![](image-12.png)
+* ![](image-13.png)
+* ![](image-14.png)
+
+*a verifier*
+
+## SYN SCAN
+
