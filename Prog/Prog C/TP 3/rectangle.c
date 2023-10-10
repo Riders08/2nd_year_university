@@ -6,7 +6,9 @@ typedef unsigned int uint;
 typedef struct rectangle{
     uint width;
     uint height;
-}rectangle;
+};
+
+typedef struct rectangle rectangle;
 
 void freedom(rectangle* commande){
     if(commande!=NULL){

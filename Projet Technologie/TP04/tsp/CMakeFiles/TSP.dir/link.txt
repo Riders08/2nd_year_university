@@ -1,1 +1,0 @@
-/usr/bin/cc -std=c99 -g -Wall  -rdynamic CMakeFiles/TSP.dir/convert.c.o CMakeFiles/TSP.dir/solve.c.o  -o TSP  liblib_tsp.a -llm -lL 

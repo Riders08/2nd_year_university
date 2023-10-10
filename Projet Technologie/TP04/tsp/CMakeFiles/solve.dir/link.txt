@@ -1,1 +1,1 @@
-/usr/bin/cc -std=c99 -g -Wall  -rdynamic CMakeFiles/solve.dir/solve.c.o CMakeFiles/solve.dir/matrice2d.c.o CMakeFiles/solve.dir/tsp.c.o CMakeFiles/solve.dir/memoire.c.o  -o solve  -lm 
+/usr/bin/cc -std=c99 -g -Wall -rdynamic CMakeFiles/solve.dir/solve.c.o CMakeFiles/solve.dir/matrice2d.c.o CMakeFiles/solve.dir/tsp.c.o CMakeFiles/solve.dir/memoire.c.o -o solve  -Wl,-Bstatic -lm -Wl,-Bdynamic -lm 

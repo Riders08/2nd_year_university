@@ -1,0 +1,11 @@
+touch .gitignore
+
+
+
+#fihcier à ignorer
+*.log
+*.o
+
+CMakeFiles
+cmake_install.cmake
+CMakeCache.txt

@@ -1,8 +1,12 @@
 file(REMOVE_RECURSE
   "CMakeFiles/solve.dir/matrice2d.c.o"
+  "CMakeFiles/solve.dir/matrice2d.c.o.d"
   "CMakeFiles/solve.dir/memoire.c.o"
+  "CMakeFiles/solve.dir/memoire.c.o.d"
   "CMakeFiles/solve.dir/solve.c.o"
+  "CMakeFiles/solve.dir/solve.c.o.d"
   "CMakeFiles/solve.dir/tsp.c.o"
+  "CMakeFiles/solve.dir/tsp.c.o.d"
   "solve"
   "solve.pdb"
 )
