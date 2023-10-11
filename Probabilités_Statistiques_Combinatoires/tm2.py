@@ -76,7 +76,7 @@ def ToutesPermutations(n):
         M.append(SeqVersPerm(s))
     return M
 
-s=1
+s=5
 Seq=(ToutesPermutations(s))
 print(Seq)
 print("===========================================================================================================================================\n")
@@ -121,7 +121,7 @@ s = (3, 1, 1, -1)
 count = Nb2Cycles(s)
 print("test Nb2Cycles\n======================================")
 print("Nombre de cycles de longueur 2 :", count)
-print("======================================\n")
+print("======================================")
 
 ### Code pour compter les 2-cycles dans toutes les permutations
 ### de longueur n
@@ -142,15 +142,19 @@ def LongueurCycle(s, i):
         return 0
     position_i = s.index(i)  
     cycle = 0
-
-    while True:
+    k=len(s)
+    while s[i]!=k:
         i = s[position_i]  
         position_i = i - 1 
         cycle += 1
-        if i == i:
+        if (i == i):
             return 0
     return cycle
 
+s=[1,2,3,4]
+testLongCycle=LongueurCycle(s,2)
+print(testLongCycle)
+print("=========================================================\n")
 
 # La liste retournée donne, pour chaque entier de 1 à n (les longueurs
 # possibles de cycles), le nombre de permutations de taille n où 1 est
@@ -171,7 +175,28 @@ print(test)
 ## 2.2.1:  EstDyck
 # True si s est un mot de Dyck, False sinon
 def EstDyck(s):
-    return None
+    compteur_a=0
+    compteur_b=0
+    if(s[0]!='a'):
+        return False
+    elif(s[len(s)-1]!='b'):
+        return False
+    for i in range(0,s):
+        if(s[i]=='a'):
+            compteur_a+=1
+        elif(s[i]=='b'):
+            compteur_b+=1
+        elif(compteur_a<=compteur_b):
+            return False
+    return True
+print("==========================================")
+s=['a','a','b','b','a','b']
+f=['a','a','b','a']
+test_vrai=EstDyck(s)
+print(test_vrai)
+test_faux=EstDyck(f)
+print(test_faux)
+print("==========================================")
 
 ## 2.2.2: tous les mots de Dyck de longueur 2n
 def TousMotsDyck(n):
