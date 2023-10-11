@@ -76,7 +76,7 @@ def ToutesPermutations(n):
         M.append(SeqVersPerm(s))
     return M
 
-s=1000
+s=1
 Seq=(ToutesPermutations(s))
 print(Seq)
 print("===========================================================================================================================================\n")
