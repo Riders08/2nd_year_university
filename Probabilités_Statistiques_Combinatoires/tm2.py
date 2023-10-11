@@ -10,6 +10,7 @@ def facto(n):
         return 1
     return n*facto(n-1)
 
+
 def binomial(n,k):
     if (n==0):
         print("erreur d'argument !\n")
@@ -18,7 +19,7 @@ def binomial(n,k):
         print("erreur d'argument !\n")
         return -1
     else:
-        return facto(n)//facto(k)*facto(n-k)
+        return facto(n)//(facto(k)*facto(n-k))
 
 # nombres de Catalan
 def Catalan(n):
@@ -62,6 +63,11 @@ def SeqVersPerm(s):
             L[j] = temp
     return tuple(L)
 
+s=[4,3,2,1]
+Seq=(SeqVersPerm(s))
+print(Seq)
+print("===========================================================================================================================================\n")
+
 # Toutes permutations de taille n
 def ToutesPermutations(n):
     L = ToutesSeqSousDiago(n)
@@ -69,6 +75,11 @@ def ToutesPermutations(n):
     for s in L:
         M.append(SeqVersPerm(s))
     return M
+
+s=1000
+Seq=(ToutesPermutations(s))
+print(Seq)
+print("===========================================================================================================================================\n")
 
 # Nombre de points fixe d'une permutation s
 # Attention au décalage entre indices et valeurs
@@ -100,16 +111,16 @@ def Nb2Cycles(s):
     longueur=len(s)
     compteur=0
     for i in range(longueur):
-        if(s[i]>i and s[s[i]]==i):
-            compteur+=1
+        if(s[i]>i and s[s[i]]==i-1):
+           compteur+=1
         else:
-            compteur=compteur
+           compteur=compteur
     return compteur
 
-s = (3, 2, 1, 0)
+s = (3, 1, 1, -1)
 count = Nb2Cycles(s)
+print("test Nb2Cycles\n======================================")
 print("Nombre de cycles de longueur 2 :", count)
-
 print("======================================\n")
 
 ### Code pour compter les 2-cycles dans toutes les permutations
@@ -125,7 +136,7 @@ print("======================================\n")
 # Longueur du cycle contenant i
 # s(i), c'est s[i-1] à cause du décalage des indices
 # Idée: itérer la fonction représentée par s, jusqu'à revenir en i
-"""
+
 def LongueurCycle(s, i):
     if i < 1 or i > len(s):
         return 0
@@ -133,8 +144,8 @@ def LongueurCycle(s, i):
     cycle = 0
 
     while True:
-        i = s[position_i]  # Prenez l'élément à la position
-        position_i = i - 1  # Décalage dû à l'indexation
+        i = s[position_i]  
+        position_i = i - 1 
         cycle += 1
         if i == i:
             return 0
@@ -153,7 +164,7 @@ def Longueurs(n):
 
 n=6
 test=Longueurs(n)
-print(test)"""
+print(test)
 
 #### Exercice 2.2: mots de Dyck
 
