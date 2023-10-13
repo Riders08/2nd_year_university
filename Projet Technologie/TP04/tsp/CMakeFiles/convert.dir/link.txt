@@ -1,1 +1,1 @@
-/usr/bin/cc -std=c99 -g -Wall -rdynamic CMakeFiles/convert.dir/convert.c.o CMakeFiles/convert.dir/matrice2d.c.o CMakeFiles/convert.dir/tsp.c.o CMakeFiles/convert.dir/memoire.c.o -o convert  -Wl,-Bstatic -lm -Wl,-Bdynamic -lm 
+/usr/bin/cc -std=c99 -g -Wall  -rdynamic CMakeFiles/convert.dir/convert.c.o CMakeFiles/convert.dir/matrice2d.c.o CMakeFiles/convert.dir/tsp.c.o CMakeFiles/convert.dir/memoire.c.o  -o convert  -Wl,-Bstatic -lm -Wl,-Bdynamic -lm 

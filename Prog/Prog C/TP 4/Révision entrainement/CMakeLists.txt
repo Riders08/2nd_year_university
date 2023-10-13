@@ -8,7 +8,7 @@ set(CMAKE_VERBOSE_MAKEFILE ON)
 set(C_MAKE_C_FLAGS "-std=c99 -g -Wall")
 
 #création du librairie
-add_library(lib_revision revision3.c)
+#add_library(lib_revision)
 
 #création des exécutables
 add_executable(revision_pointeur revision.c)
@@ -23,4 +23,4 @@ add_custom_target(summean)
 add_dependencies(summean revision_pointeur revision_adresse revision_struct revision_all_theme)
 
 #ajout nécessaire pour le bon fonctionnement de l'exécutable
-target_link_libraries(summean lib_revision)
+target_link_libraries(summean)

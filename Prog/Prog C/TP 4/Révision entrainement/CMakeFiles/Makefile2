@@ -60,7 +60,6 @@ all: CMakeFiles/revision_struct.dir/all
 all: CMakeFiles/revision_adresse.dir/all
 all: CMakeFiles/revision_all_theme.dir/all
 all: CMakeFiles/revision_pointeur.dir/all
-all: CMakeFiles/lib_revision.dir/all
 
 .PHONY : all
 
@@ -75,7 +74,6 @@ clean: CMakeFiles/summean.dir/clean
 clean: CMakeFiles/revision_adresse.dir/clean
 clean: CMakeFiles/revision_all_theme.dir/clean
 clean: CMakeFiles/revision_pointeur.dir/clean
-clean: CMakeFiles/lib_revision.dir/clean
 
 .PHONY : clean
 
@@ -86,7 +84,7 @@ clean: CMakeFiles/lib_revision.dir/clean
 CMakeFiles/revision_struct.dir/all:
 	$(MAKE) -f CMakeFiles/revision_struct.dir/build.make CMakeFiles/revision_struct.dir/depend
 	$(MAKE) -f CMakeFiles/revision_struct.dir/build.make CMakeFiles/revision_struct.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num=9,10 "Built target revision_struct"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num=7,8 "Built target revision_struct"
 .PHONY : CMakeFiles/revision_struct.dir/all
 
 # Build rule for subdir invocation for target.
@@ -114,7 +112,6 @@ CMakeFiles/summean.dir/all: CMakeFiles/revision_struct.dir/all
 CMakeFiles/summean.dir/all: CMakeFiles/revision_adresse.dir/all
 CMakeFiles/summean.dir/all: CMakeFiles/revision_all_theme.dir/all
 CMakeFiles/summean.dir/all: CMakeFiles/revision_pointeur.dir/all
-CMakeFiles/summean.dir/all: CMakeFiles/lib_revision.dir/all
 	$(MAKE) -f CMakeFiles/summean.dir/build.make CMakeFiles/summean.dir/depend
 	$(MAKE) -f CMakeFiles/summean.dir/build.make CMakeFiles/summean.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num= "Built target summean"
@@ -122,7 +119,7 @@ CMakeFiles/summean.dir/all: CMakeFiles/lib_revision.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/summean.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" 10
+	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" 8
 	$(MAKE) -f CMakeFiles/Makefile2 CMakeFiles/summean.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" 0
 .PHONY : CMakeFiles/summean.dir/rule
@@ -144,7 +141,7 @@ CMakeFiles/summean.dir/clean:
 CMakeFiles/revision_adresse.dir/all:
 	$(MAKE) -f CMakeFiles/revision_adresse.dir/build.make CMakeFiles/revision_adresse.dir/depend
 	$(MAKE) -f CMakeFiles/revision_adresse.dir/build.make CMakeFiles/revision_adresse.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num=3,4 "Built target revision_adresse"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num=1,2 "Built target revision_adresse"
 .PHONY : CMakeFiles/revision_adresse.dir/all
 
 # Build rule for subdir invocation for target.
@@ -171,7 +168,7 @@ CMakeFiles/revision_adresse.dir/clean:
 CMakeFiles/revision_all_theme.dir/all:
 	$(MAKE) -f CMakeFiles/revision_all_theme.dir/build.make CMakeFiles/revision_all_theme.dir/depend
 	$(MAKE) -f CMakeFiles/revision_all_theme.dir/build.make CMakeFiles/revision_all_theme.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num=5,6 "Built target revision_all_theme"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num=3,4 "Built target revision_all_theme"
 .PHONY : CMakeFiles/revision_all_theme.dir/all
 
 # Build rule for subdir invocation for target.
@@ -198,7 +195,7 @@ CMakeFiles/revision_all_theme.dir/clean:
 CMakeFiles/revision_pointeur.dir/all:
 	$(MAKE) -f CMakeFiles/revision_pointeur.dir/build.make CMakeFiles/revision_pointeur.dir/depend
 	$(MAKE) -f CMakeFiles/revision_pointeur.dir/build.make CMakeFiles/revision_pointeur.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num=7,8 "Built target revision_pointeur"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num=5,6 "Built target revision_pointeur"
 .PHONY : CMakeFiles/revision_pointeur.dir/all
 
 # Build rule for subdir invocation for target.
@@ -217,33 +214,6 @@ revision_pointeur: CMakeFiles/revision_pointeur.dir/rule
 CMakeFiles/revision_pointeur.dir/clean:
 	$(MAKE) -f CMakeFiles/revision_pointeur.dir/build.make CMakeFiles/revision_pointeur.dir/clean
 .PHONY : CMakeFiles/revision_pointeur.dir/clean
-
-#=============================================================================
-# Target rules for target CMakeFiles/lib_revision.dir
-
-# All Build rule for target.
-CMakeFiles/lib_revision.dir/all:
-	$(MAKE) -f CMakeFiles/lib_revision.dir/build.make CMakeFiles/lib_revision.dir/depend
-	$(MAKE) -f CMakeFiles/lib_revision.dir/build.make CMakeFiles/lib_revision.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" --progress-num=1,2 "Built target lib_revision"
-.PHONY : CMakeFiles/lib_revision.dir/all
-
-# Build rule for subdir invocation for target.
-CMakeFiles/lib_revision.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" 2
-	$(MAKE) -f CMakeFiles/Makefile2 CMakeFiles/lib_revision.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/lulur/OneDrive/Bureau/Travail/2nd Année Universitaire/2nd_année/2nd-year-university/Prog/Prog C/TP 4/Révision entrainement/CMakeFiles" 0
-.PHONY : CMakeFiles/lib_revision.dir/rule
-
-# Convenience name for target.
-lib_revision: CMakeFiles/lib_revision.dir/rule
-
-.PHONY : lib_revision
-
-# clean rule for target.
-CMakeFiles/lib_revision.dir/clean:
-	$(MAKE) -f CMakeFiles/lib_revision.dir/build.make CMakeFiles/lib_revision.dir/clean
-.PHONY : CMakeFiles/lib_revision.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

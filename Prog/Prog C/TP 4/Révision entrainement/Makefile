@@ -178,19 +178,6 @@ revision_pointeur/fast:
 	$(MAKE) -f CMakeFiles/revision_pointeur.dir/build.make CMakeFiles/revision_pointeur.dir/build
 .PHONY : revision_pointeur/fast
 
-#=============================================================================
-# Target rules for targets named lib_revision
-
-# Build rule for target.
-lib_revision: cmake_check_build_system
-	$(MAKE) -f CMakeFiles/Makefile2 lib_revision
-.PHONY : lib_revision
-
-# fast build rule for target.
-lib_revision/fast:
-	$(MAKE) -f CMakeFiles/lib_revision.dir/build.make CMakeFiles/lib_revision.dir/build
-.PHONY : lib_revision/fast
-
 revision.o: revision.c.o
 
 .PHONY : revision.o
@@ -252,7 +239,6 @@ revision3.o: revision3.c.o
 # target to build an object file
 revision3.c.o:
 	$(MAKE) -f CMakeFiles/revision_struct.dir/build.make CMakeFiles/revision_struct.dir/revision3.c.o
-	$(MAKE) -f CMakeFiles/lib_revision.dir/build.make CMakeFiles/lib_revision.dir/revision3.c.o
 .PHONY : revision3.c.o
 
 revision3.i: revision3.c.i
@@ -262,7 +248,6 @@ revision3.i: revision3.c.i
 # target to preprocess a source file
 revision3.c.i:
 	$(MAKE) -f CMakeFiles/revision_struct.dir/build.make CMakeFiles/revision_struct.dir/revision3.c.i
-	$(MAKE) -f CMakeFiles/lib_revision.dir/build.make CMakeFiles/lib_revision.dir/revision3.c.i
 .PHONY : revision3.c.i
 
 revision3.s: revision3.c.s
@@ -272,7 +257,6 @@ revision3.s: revision3.c.s
 # target to generate assembly for a file
 revision3.c.s:
 	$(MAKE) -f CMakeFiles/revision_struct.dir/build.make CMakeFiles/revision_struct.dir/revision3.c.s
-	$(MAKE) -f CMakeFiles/lib_revision.dir/build.make CMakeFiles/lib_revision.dir/revision3.c.s
 .PHONY : revision3.c.s
 
 revision4.o: revision4.c.o
@@ -315,7 +299,6 @@ help:
 	@echo "... revision_adresse"
 	@echo "... revision_all_theme"
 	@echo "... revision_pointeur"
-	@echo "... lib_revision"
 	@echo "... revision.o"
 	@echo "... revision.i"
 	@echo "... revision.s"

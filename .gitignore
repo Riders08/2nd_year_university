@@ -2,7 +2,7 @@ touch .gitignore
 
 
 
-#fihcier à ignorer
+#fichier à ignorer
 *.log
 *.o
 
