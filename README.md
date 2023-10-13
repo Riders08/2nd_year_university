@@ -14,12 +14,14 @@
 * TP 02 Type abstrait et type concret
 * TP 03 Liste Chainées 
 * TP 04 Liste Chainées suite
+* TP 05 Entrainement Test DSI
 
 Note: language employée = C
 
 ## Probabilités Combinatoires et Statistiques
 
 * TP 01 Combinatoire 
+* TP 02 Combinatoire(arbre + mot de Dyck)
 
 Note: language employée = Python
 
@@ -30,6 +32,7 @@ Note: language employée = Python
 * TP 03 Adresses et pointeurs
 * TP 04 Allocation dynamique 
 * TP 05 Pratique Allocation dynamique
+* TP 06 Allocation dynamique + réallocation dynamique(entrainement TP Noté)
 
 ## Projet technologique
 
@@ -46,3 +49,6 @@ Note: language employée = C
 * TP 02 Bases terminal
 * TP 03 Protocole et découverte de Wireshark
 * TP 04 Utilisation de Scape
+* TP 05 A Introduction au Daytime 
+
+Note: language employée = Python
