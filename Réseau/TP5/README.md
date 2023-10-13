@@ -62,11 +62,89 @@ On notera en conclusion que UDP et plus pratique que TCP dans le fonctionnement 
 
 ```py
 import socket
-s = socket . socket ( socket . AF_INET , socket . SOCK_STREAM )
+s = socket.socket(socket.AF_INET , socket.SOCK_STREAM )
 host = "time -c. nist . gov "
 port = 13
-s. connect (( host , port ) )
-data = s. recv (1024)
-print ( data )
-s. close ()
+s.connect((host,port))
+data = s.recv(1024)
+print(data)
+s.close()
 ```
+
+2) Voici ce qui ce passe lorsque l'on lance ce programme:
+
+![](image-5.png)
+
+On peut donc observer que ce dernier ne marche pas
+
+3) Voici a quoi correspond ces divers elements de code
+
+* AF_INET = AF_INET fait référence à une constante qui est utilisée pour spécifier le type d'adresse lors de la création de sockets réseau.
+* SOCK_STREAM = SOCK_STREAM est donc un indicateur qui spécifie que le socket sera de type flux.
+* Les lignes qui correspondent à la connexion et la déconnexion sont les suivantes:
+
+```py
+s.connect((host,port))
+```
+```py
+s.close()
+```
+
+* La fonction qui sert à recevoir des données est la suivante : 
+
+```py
+s.recv(1024)
+```
+
+* La fonction qui sert à envoyée des données est la suivante :
+
+```py
+s.send()
+```
+
+4) Voici le resultat de la fonction en suivant les commandes demandées:
+
+![](image-6.png)
+
+On a le bon résultat soit le même résultat escomptées que le daytime vu précèdement(date/heures ect...).
+
+# Socket Python : requête HTTP à la main
+
+## 2.1 Echauffons-nous d’abord avec Telnet
+
+1) Voici un rappel du wireshark:
+
+![](image-7.png)
+
+2) Voici ce qui ce passe :
+
+![](image-8.png)
+
+# Exercice 2.2: http.get
+
+1) utile pour l'exercice a rendre:
+
+![](image-9.png)
+
+Voici ce que renvoie la fonction suite à l'exécution de la commande "./httpget.py www.perdus.com"
+
+![](image-10.png)
+
+Voici à quoi ressemble le code:
+
+```py
+#!/usr/bin/python3
+
+import socket
+s = socket.socket(socket.AF_INET , socket.SOCK_STREAM )
+host = "time-c.nist.gov"
+port = 13
+s.connect((host,port))
+data = s.recv(1024)
+print(data)
+s.close()
+```
+
+Voici ce que cela donne pour le site "www.gnu.org"
+
+![](image-11.png)
