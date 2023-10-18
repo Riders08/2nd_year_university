@@ -9,7 +9,7 @@ set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
 set(CMAKE_VERBOSE_MAKEFILE ON)
 
 #Création de mon exécutable
-add_executable(student student.c all.o)
+add_executable(student student.c )
 
 #Ajout au bon fonctionnement de mon exécutable
 target_link_libraries(student m)
