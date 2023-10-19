@@ -218,18 +218,35 @@ La réponse attendu au message "hello" sera la date et l'heure actuelles sous fo
 import sys
 from scapy.all import *
 
-def check_ports(ip_address, port_range):
+adresse_ip = "192.168.0.2" 
+port = 80  
+
+# Créez un paquet TCP avec le drapeau SYN
+result = IP(dst=adresse_ip)/TCP(dport=port, flags="S")
+
+response = sr1(resultat, timeout=2, verbose=False)
+```
+
+```py
+import sys
+from scapy.all import *
+
+def open_port(adresse_ip):
     open_ports = []
-    for port in port_range:
-        # je crée et envoie un paquet TCP avec le flag SYN en attendant en suite la rep
-        pTCP=IP(dst=ip_address)/TCP(sport=RandShort(), dport=port, flags="S")
-        response = sr1(packet, timeout=1, verbose=False)
-        # Vérification avec le flags SYN
-		if response and response[TCP].flags.S:
-			print("Le flag SYN est défini dans le paquet.")
-        	open_ports.append(port)
-		else:
-			print("Le flag SYN n'est pas défini dans le paquet.")
-    
+    for port in range(1, 101):
+        result = IP(dst=adresse_ip) / TCP(dport=port, flags="S")
+        response = sr1(result, timeout=2, verbose=False)
+        if response and response.haslayer(TCP) and response[TCP].flags.S:
+            open_ports.append(port)
+
     return open_ports
+
+ip = "192.168.1.1"  # Remplacez par l'adresse IP de l'hôte cible
+open_ports = open_port(ip)
+
+if open_ports:
+    print(f"Ports ouverts sur {ip_to_scan}: {open_ports}")
+else:
+    print(f"Aucun port ouvert trouvé sur {ip_to_scan}")
+
 ```
