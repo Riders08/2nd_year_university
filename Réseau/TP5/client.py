@@ -10,8 +10,10 @@ while True:
     line = sys.stdin.readline()
     s_client.sendall(line.encode("utf-8"))
     data =s_client.recv(1024)
+    #print(data.decode("utf-8"),end="")
     if line == "\n":
         s_client.close()
-        break 
-    print(data.decode("utf-8"),end="")
+        break
 s_client.close()
+    
+    
