@@ -3,11 +3,11 @@
 ## Rappel Ensemble(exemple : E = {1, 2, 3, 4, 5, 6}):
 
 * Égalité de deux ensembles : deux ensembles sont égaux s’ils ont exactement les mêmes éléments
-* Description d’un sous-ensemble : “ensemble des éléments de A qui satisfont la propriété P”, {x ∈ A : P(x)}
+* Description d’un sous-ensemble : “ensemble des éléments de A qui satisfont la propriété P, {x ∈ A : P(x)}
 * AnB="ce qu'il y a dans A et B"(exemple: A={1,2,3},B={3,4} alors AnB={3}) 
 * AuB="ce qu'il y a dans A ou B"(exemple: A={1,2,3},B={3,4} alors AuB={1,2,3,4})
 * AxB="produit cartésien de deux ensemble"(exemple: A={1,2,3},B={3,4} alors AxB={{1,3},{1,4},{2,3},{2,4},...})
-* A²=(exemple: A={1,2,3}alors A²={{1,1},{1,2},{1,3},{2,1},...,{3,3}})
+* Aau carré=(exemple: A={1,2,3}alors A²={{1,1},{1,2},{1,3},{2,1},...,{3,3}})
 * Deux ensemble sont dijoints uniquement si leurs intersections est vide.
 * (n parmi k)= n!/k!(n-k)!
 * Arrangement = n! 
