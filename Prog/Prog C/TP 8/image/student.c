@@ -69,8 +69,48 @@ bool isYCbCr(s_image* image){
     }
     return false;
 }
-// void flipH(s_image* image_src, s_image* image_dest){}
-// void flipV(s_image* image_src, s_image* image_dest){}
+ 
+void flipH(s_image* image_src, s_image* image_dest){
+    if(image_src ==NULL || image_dest==NULL){
+        fprintf(stderr,"error argument!\n");
+        exit(EXIT_FAILURE);
+    }
+    if(image_src->color_type!=image_dest->color_type){
+        fprintf(stderr,"error color type commun!\n");
+        exit(EXIT_FAILURE);
+    }
+    if(image_src->height!=image_dest->height || image_src->width!=image_dest->width){
+        fprintf(stderr,"error argument!\n");
+        exit(EXIT_FAILURE);
+    }
+    for(uint i=0;i<image_src->width;i++){
+        for(uint j=0;j<image_src->height;j++){
+            u_color pixel=getPixel(image_src->pixels,image_src->width-1-i,j);
+            setPixel(image_dest->pixels,i,j,pixel);
+        }
+    }
+}
+
+void flipV(s_image* image_src, s_image* image_dest){
+    if(image_src==NULL || image_dest==NULL){
+        fprintf(stderr,"error argument!!!\n");
+        exit(EXIT_FAILURE);
+    }
+    if(image_src->color_type != image_dest->color_type){
+        fprintf(stderr,"error color commun image!\n");
+        exit(EXIT_FAILURE);
+    }
+    if(image_src->height != image_dest->height || image_src->width != image_dest->width){
+        fprintf(stderr,"error argument!!!\n");
+        exit(EXIT_FAILURE);
+    }
+    for(uint i=0;i<image_src->width;i++){
+        for(uint j=0;j<image_src->height;j++){
+            u_color pixel = getPixel(image_src->pixels, i, image_src->height - 1 - j);
+            setPixel(image_dest->pixels, i, j, pixel);
+        }
+    }
+}
 
 void rgb2gray(s_image* image_src, s_image* image_dest){
     if(image_src==NULL || image_dest==NULL){
@@ -96,11 +136,6 @@ void rgb2gray(s_image* image_src, s_image* image_dest){
         }
     }
 }
-
-//Y = 0.299*r + 0.587*g + 0.114*b
-//Cb =  - 0.1684*r  - 0.3313*g + 0.5*b + 128
-//Cr = 0.5*r  - 0.4187*g - 0.0813*b + 128
-
 
 void rgb2YCbCr(s_image* image_src, s_image* image_dest){
     if(image_src==NULL || image_dest==NULL){
@@ -129,7 +164,6 @@ void rgb2YCbCr(s_image* image_src, s_image* image_dest){
     }
 }
 
-
 void YCbCr2rgb(s_image* image_src, s_image* image_dest){
     if(image_src==NULL || image_dest==NULL){
         fprintf(stderr,"error argument!!!\n");
@@ -157,8 +191,35 @@ void YCbCr2rgb(s_image* image_src, s_image* image_dest){
     }  
 }
 // void blendH(s_image* image, unsigned char col1, unsigned char col2){}
-// void flipVsource(s_image* image){}
-// void flipHsource(s_image* image){}
+void flipVsource(s_image* image){
+    if(image==NULL){
+        fprintf(stderr,"error argument!!!\n");
+        exit(EXIT_FAILURE);
+    }
+    for(uint i=0;i<image->width;i++){
+        for(uint j=0;j<image->height/2;j++){
+            u_color pixel=getPixel(image->pixels,i,image->height-1-j);
+            u_color pixel_second=getPixel(image->pixels,i,j);
+            setPixel(image->pixels,i,j,pixel);
+            setPixel(image->pixels,i,image->height-1-j,pixel_second);
+        }
+    }
+}
+
+void flipHsource(s_image* image){
+    if(image==NULL){
+        fprintf(stderr,"error argument!\n");
+        exit(EXIT_FAILURE);
+    }
+    for(uint i=0;i<image->width/2;i++){
+        for(uint j=0;j<image->height;j++){
+            u_color pixel_droit=getPixel(image->pixels,image->width-1-i,j);
+            u_color pixel_gauche=getPixel(image->pixels,i,j);
+            setPixel(image->pixels,i,j,pixel_droit);
+            setPixel(image->pixels,image->width-1-i,j,pixel_gauche);
+        }
+    }
+}
 
 /** This main function is given as a sample and can 
 * be changed as needed for debugging purpose
