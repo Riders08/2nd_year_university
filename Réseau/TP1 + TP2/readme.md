@@ -9,7 +9,7 @@ En revanche pour l'interface lo on a comme IPv4 et IPv6 les adresses suivantes:
 *  127.0.0.1
 *  ::1
 
-![](image.png)
+![](Images%20ScreenShots20TP1&2/image.png)
 
 2) Effectivement on peut voir avec la commande "ip adress ls" on a une version lisible et plus explicite des adresses IP de ces deux interfaces. 
 
