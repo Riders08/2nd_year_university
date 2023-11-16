@@ -234,18 +234,18 @@ dlist_t * dlist_swap (dlist_t *list, size_t index1, size_t index2){
     return NULL;
   }
   dlist_t * tmp=list;
-  dlist_t * valeur1=list;
-  dlist_t * valeur2=list;
+  dlist_t * valeur1=tmp;
+  dlist_t * valeur2=tmp;
   for(size_t i=0;i<index1;i++){
     valeur1=valeur1->next;
   }
-  for(size_t i=0;i<index2;i++){
-    valeur2=valeur2->next;
+  for(size_t i=index2;i<dlist_length(tmp);i++){
+    valeur2=valeur2->previous;
   }
   size_t temp=valeur1->value;
   valeur1->value=valeur2->value;
   valeur2->value=temp;
-  return list;
+  return tmp;
 }
 
 dlist_t * dlist_insert_at (dlist_t *list, size_t index, size_t value){

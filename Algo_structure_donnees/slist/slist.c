@@ -26,7 +26,7 @@ slist_t * slist_append (slist_t *list, size_t value){
       tmp=tmp->next;
     }
     tmp->next=new_list;
-    return list;
+    return new_list;
   }
 }
 
