@@ -96,13 +96,13 @@ size_t dlist_length (dlist_t *list){
 
 size_t dlist_print (dlist_t *list, FILE *fd){
   size_t compteur=3;
-  printf("[ ");
+  printf(fd,"[ ");
   while(list!=NULL){
     printf("%zu ",list->value);
     compteur++;
     list=list->next;
   }
-  printf("]\n");
+  printf(fd,"]\n");
   return compteur;
 }
 

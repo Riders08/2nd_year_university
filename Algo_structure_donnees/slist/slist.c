@@ -89,13 +89,13 @@ size_t slist_get(slist_t *list, size_t index){
 
 size_t slist_print (slist_t *list, FILE *fd){
   size_t compteur=3;
-  printf("[ ");
+  fprintf(fd,"[ ");
   while(list!=NULL){
     printf("%zu ",list->value);
     compteur++;
     list=list->next;
   }
-  printf("]\n");
+  fprintf(fd,"]\n");
   return compteur;
 }
 

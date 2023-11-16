@@ -2,8 +2,7 @@
 
 #include <assert.h>
 
-struct _queue_t
-{
+struct _queue_t{
   size_t value;
   struct _queue_t *next;
 };
