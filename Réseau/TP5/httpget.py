@@ -34,3 +34,19 @@ s.close()
 
 
 
+
+
+
+import sys
+import socket
+
+def slurp(host,port,filemame):
+    serveur=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+    serveur.connect((host,port))
+    serveur.sendall(filemame.encode())
+    while True:
+        data=serveur.recv(1024)
+        if data == b"":
+            break
+        print(data.decode(),end="")
+    serveur.close()
