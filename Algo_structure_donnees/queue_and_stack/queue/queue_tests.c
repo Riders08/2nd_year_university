@@ -104,7 +104,7 @@ main (void)
   EXPECT_EQ (queue_peek (NULL), SIZE_MAX);
   EXPECT_EQ (queue_pop (NULL), NULL);
 
-/*  size_t value = 0;
+  size_t value = 0;
   while (!queue_is_empty (queue))
     {
       EXPECT (queue_peek (queue) == value, "queue_peek (queue) == %zu", value);
@@ -112,7 +112,7 @@ main (void)
       queue = queue_pop (queue);
       value++;
     }
-*/
+
   /* Check queue_delete() */
   printf ("\n"
           "Check queue_delete()\n"

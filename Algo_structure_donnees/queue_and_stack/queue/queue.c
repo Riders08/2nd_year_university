@@ -36,8 +36,8 @@ queue_t * queue_pop (queue_t *queue){
     //si il n'y a qu'un seul element dans la liste
     return queue;
   }
-  queue_t *head=queue->next;
-  queue->next=head->next;
+  queue_t *head=queue;
+  queue=head->next;
   return head;
 }
 
@@ -61,13 +61,13 @@ size_t queue_print (queue_t *queue, FILE *fd){
     fprintf(stderr,"error argument fd!!!\n");
     exit(EXIT_FAILURE);
   }
+  size_t compteur=0;
   if(queue==NULL){
     fprintf(stderr,"error argument queue!!!\n");
-    return 0;
+    return compteur;
   }
   else{
-    size_t compteur=1;
-    queue_t* tmp=queue->next;
+    queue_t* tmp=queue;
     fprintf(fd,"[ ");
     while(tmp){
       fprintf(fd,"%ld ",tmp->value);
