@@ -32,7 +32,7 @@ queue_t * queue_pop (queue_t *queue){
     fprintf(stderr,"error argument!!!\n");
     return NULL;
   }
-  if(!queue->next){
+  if(queue->next==NULL){
     //si il n'y a qu'un seul element dans la liste
     return queue;
   }
@@ -42,17 +42,11 @@ queue_t * queue_pop (queue_t *queue){
 }
 
 size_t queue_peek (queue_t *queue){
-  if(queue==NULL){
+  if(queue==NULL||queue->next){
     fprintf(stderr,"error argument!!!\n");
     return SIZE_MAX;
   }
-  if(!queue->next->value){
-    fprintf(stderr,"error argument!!!\n");
-    return SIZE_MAX;
-  }
-  else{
-    return queue->next->value;
-  }
+  return queue->value;
 }
 
 bool queue_is_empty (queue_t *queue){
@@ -71,17 +65,19 @@ size_t queue_print (queue_t *queue, FILE *fd){
     fprintf(stderr,"error argument queue!!!\n");
     return 0;
   }
-  size_t compteur=1;
-  queue_t* tmp=queue->next;
-  fprintf(fd,"[ ");
-  while(tmp){
-    fprintf(fd,"%ld ",tmp->value);
-    tmp=tmp->next;
-    compteur++;
+  else{
+    size_t compteur=1;
+    queue_t* tmp=queue->next;
+    fprintf(fd,"[ ");
+    while(tmp){
+      fprintf(fd,"%ld ",tmp->value);
+      tmp=tmp->next;
+      compteur++;
+    }
+    fprintf(fd,"]\n");
+    fprintf(fd,"Il y a un total de %ld elements dans cette file\n",compteur);
+    return compteur;
   }
-  fprintf(fd,"]\n");
-  fprintf(fd,"Il y a un total de %ld elements dans cette file\n",compteur);
-  return compteur;
 }
 
 void queue_delete (queue_t *queue){
