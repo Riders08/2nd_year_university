@@ -1,125 +1,124 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <time.h>
+#include <string.h>
 #include "array.h"
 
+typedef unsigned int uint;
 
-int** createArrayOfArrays(uint size){
-    if(size==0){
+int addOne(int x){
+    return x=x+1;
+}
+
+int MultiplyByTwo(int x){
+    return 2*x;
+}
+
+void applyOpOnArray(int(*op)(int),int* tab,uint size){
+    if(tab==NULL){
+        fprintf(stderr,"error argument tab!!!\n");
+        exit(EXIT_FAILURE);
+    }
+    if(size<=0){
         fprintf(stderr,"error argument size!!!\n");
         exit(EXIT_FAILURE);
     }
-    int** tab_tab=malloc(size*sizeof(int*));
-    if(tab_tab==NULL){
-        fprintf(stderr,"error allocation memory!!!\n");
-        exit(EXIT_FAILURE);
-    }
-    uint cpt=1;
     for(uint i=0;i<size;i++){
-        int* tab=malloc((i+1)*sizeof(uint));
-        if(tab==NULL){
-            fprintf(stderr,"error allocation memory de tab dans tab!!!\n");
-            exit(EXIT_FAILURE);
-        }
-        for(uint j=0;j<i+1;j++){
-            tab[j]=cpt;
-            cpt++;
-        }
-        tab_tab[i]=tab;
-    }
-    return tab_tab;
-}
-
-void freeArrayOfArrays(int **array, uint size){
-    if(array==NULL){
-        fprintf(stderr,"error argument array!!!\n");
-    }
-    if(size==0){
-        exit(EXIT_FAILURE);
-    }
-    else{
-        if(array){
-            for(uint i=0;i<size;i++){
-                if(array[i]){
-                    free(array[i]);
-                }
-            }
-            free(array);
-        }
+        (tab[i])=(*op)((tab[i]));
     }
 }
 
-void printArrayOfArrays(int **array, uint size){
-    if(array==NULL || size==0){
-        fprintf(stderr,"error argument!\n");
-        exit(EXIT_FAILURE);
-    }
-    printf("size = %d\n",size);
-    for(uint i=0;i<size;i++){
-        for(uint j=0;j<i+1;j++){
-            printf(" %d",array[i][j]);
-        }
-        printf("\n");
-    }
-}
-void writeArrayOfArraysInFile(int **array, uint size, char* fname){
-    if(!array){
-        fprintf(stderr,"error argument array!\n");
-        exit(EXIT_FAILURE);
-    }
-    if(size==0){
-        fprintf(stderr,"error argument size!\n");
-        exit(EXIT_FAILURE);
-    }
-    if(!fname){
-        fprintf(stderr,"error argument fname!\n");
-        exit(EXIT_FAILURE);
-    }
-    FILE* file=fopen(fname,"w");
+char* f1(long a,long b);
+char *(*f2(int o))(long,long);
+void f3(char*(*f)(long, long));
+char *(*(*f4(double *d))(int))(long,long);
+char *(*(*f5(char *(*f)(long, long)))(int))(long,long);
+// int fseek(FILE* file, long offset, int whence) avec 
+//SEEK_SET(debut de fichier), SEEK_CUR(position courrante) et SEEK_END fin de fichier
+
+//long ftell(FILE * stream) retourne la position courrantes dans le fichiers
+
+//void rewind(FILE* stream) ce remettre au début du fichier
+
+//getc chope le caractère à la position courante ou l'on se situe
+
+//fgetc(FILE * stream)
+
+//fputc(int c, FILE * stream) retourne le code ASCII du caractère lu 
+int nbCapitals(FILE *file){
     if(!file){
-        fprintf(stderr,"error create file named 'file'\n");
-        exit(EXIT_FAILURE);
-    }
-    fprintf(file,"%d \n",size);
-    for(uint i=0;i<size;i++){
-        for(uint j=0;j<i+1;j++){
-            fprintf(file,"%d ",array[i][j]);
-        }
-        fprintf(file,"\n");
-    }
-    fclose(file);
-}
-// Ecrire et tester une fonction readAndCheckArrayOfArraysFromFile qui lira la taille size 
-//ainsi que le contenu d'un tableau de tableaux à partir d'un fichier dont le nom sera passé en paramètre à la fonction.
-//La fonction devra vérifier que le contenu du fichier est le bon (compte tenu de size). 
-//Le format du fichier d'entrée sera celui décrit dans l'exercice précédent et un exemple vous est donné. 
-//La fonction devra retourner le tableau de tableaux nouvellement créé et indiquer la taille de ce dernier 
-//en utilisant le pointeur p_size si le fichier est correct, et retournera NULL sinon. 
-int** readAndCheckArrayOfArraysFromFile(uint* p_size, char*fname){
-    if(p_size==0){
-        fprintf(stderr,"error argument size!!!\n");
-        exit(EXIT_FAILURE);
-    }
-    if(!fname){
         fprintf(stderr,"error argument!!!\n");
         exit(EXIT_FAILURE);
     }
-    fscanf(foo,fname,)
+    long position_initial=ftell(file);
+    rewind(file);
+    int cpt=0;
+    int i=fgetc(file);
+    while(i!=EOF){
+        if(i>='A' && i<='Z'){
+            cpt++;
+        }
+        i=fgetc(file);
+    }
+    fseek(file,position_initial,SEEK_SET);
+    return cpt;
 }
 
 /** This main function is given as a sample and can 
  * be changed as needed for for debugging purposes
 **/
-int main() {
-    srand(time(NULL));
-    uint n = rand()%10;
-    printf("Generating a random array of arrays of size %d\n", n);
-    int **arr = createArrayOfArrays(n); // given function
-    printArrayOfArrays(arr,n);
-    writeArrayOfArraysInFile(arr,n,"foo");
-    freeArrayOfArrays(arr,n); 
-    arr=readAndCheckArrayOfArraysFromFile(&(n),"foo");
-    printArrayOfArrays(arr,n);
-    freeArrayOfArrays(arr,n);
-    return EXIT_SUCCESS;
+int main(int argc, char* argv[]) {
+
+    if(strcmp("ex1", argv[1]) == 0){
+        FILE * file=fopen("foo","r");
+        nbCapitals(file);
+        printf("%d\n",nbCapitals(file));
+        fclose(file);
+        return EXIT_SUCCESS;
+    }
+    if(strcmp("ex2", argv[1]) == 0){
+        int tab[]={1,2,3,4,5};
+        uint size=5;
+        /*applyOpOnArray(&addOne,tab,size);
+        printf("[ ");
+        for(uint i=0;i<size;i++){
+            printf("%d ",tab[i]);
+        }
+        printf("]\n");
+        printf("==========================\n");
+        applyOpOnArray(&MultiplyByTwo,tab,size);
+        printf("[ ");
+        for(uint i=0;i<size;i++){
+            printf("%d ",tab[i]);
+        }
+        printf("]\n");*/
+        printf("==========================\n");
+        applyOpOnArray(&addOne,tab,size);
+        applyOpOnArray(&addOne,tab,size);
+        applyOpOnArray(&MultiplyByTwo,tab,size);
+        applyOpOnArray(&addOne,tab,size);
+        applyOpOnArray(&MultiplyByTwo,tab,size);
+        printf("[ ");
+        for(uint i=0;i<size;i++){
+            printf("%d ",tab[i]);
+        }
+        printf("] BEAUTIFUL\n");
+        printf("==========================\n");
+    }
+    else if(strcmp("ex3", argv[1]) == 0){
+        char* f1(long a,long b);
+        printf("ça va easy\n");
+        char *(*f2(int o))(long,long);
+        printf("ok ça va\n");
+        void f3(char*(*f)(long, long));
+        printf("ffff ok!\n");
+        char *(*(*f4(double *d))(int))(long,long);
+        printf("bon ça commence à faire long là !!!\n");
+        char *(*(*f5(char *(*f)(long, long)))(int))(long,long);
+        printf("MAIS TU TE FOUS DE MA GUEULE!!!!\n");
+
+    }
+    else{
+        return EXIT_FAILURE;
+    }
 }

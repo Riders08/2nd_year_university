@@ -3,7 +3,7 @@ all : student
 
 student.o : student.c
 
-student  : student.o all.o
+student  : student.o
 	$(CC) $^ -o $@
 
 clean:
