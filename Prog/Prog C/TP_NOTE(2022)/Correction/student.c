@@ -8,18 +8,7 @@
  * La fonction allouera dynamiquement une variable de type doubleList dont le tableau de caractère contient la chaine de caractère vide, mais pouvant contenir jusqu'à sizeOfContent caractères (en comptant le caractère de fin de chaine). Tous les champs doivent être alloués dynamiquement de manière à former une liste doublement chainée contenant un seul élément. La fonction renverra l'adresse de la  zone mémoire nouvellement allouée.
  * Traiter les cas d'erreur sévèrement.
  **/
-
-/*
-Define the function createDoubleList taking as parameter a strictly positive integer sizeOfContent.
-
-The function will dynamically allocate a variable of type doubleList whose character array contains
-the empty string, but can contain up to sizeOfContent characters (including the end character
-of the string). All fields must be allocated dynamically so as to form a doubly linked list containing
-a single element. The function will return the address of the newly allocated memory.
-
-Handle error cases severely.
-*/
-
+ 
 doubleList* createDoubleList(unsigned int sizeOfContent){
 //→ malloc avec bon paramètre
         doubleList * p = (doubleList*)malloc(sizeof(doubleList));
@@ -55,14 +44,6 @@ doubleList* createDoubleList(unsigned int sizeOfContent){
  * Traiter les cas d'erreur sévèrement.
  **/
 
-/*
-Define the function createDoubleStack taking as parameter a strictly positive integer sizeOfContent.
-
-The function will dynamically allocate a variable of type doubleStack corresponding to an empty double
-entry queue, but whose elements will be of sizeOfContent.
-
-Handle error cases severely.
-*/
 
 doubleStack* createDoubleStack(unsigned int sizeOfContent)
 {
@@ -91,14 +72,7 @@ doubleStack* createDoubleStack(unsigned int sizeOfContent)
  * Attention à bien tout désallouer correctement. Comme d'habitude, votre fonction doit fonctionner même si la mémoire n'est que partiellement allouée.
  **/
 
-/*
-Define the function freeDoubleStack taking as parameter the address of a doubleStack
-and freeing the memory taken by this variable, including all the memory occupied by the corresponding
-doubleList.
 
-Be careful to deallocate everything correctly. As usual, your function must work even if the memory
-is only partially allocated.
-*/
 
 void freeDoubleStack(doubleStack* p) {
     while(p->start != NULL)

@@ -3,25 +3,19 @@
 #include <string.h>
 #include "doublelist.h"
 
+typedef unsigned int uint;
 /**
  * Définir la fonction createDoubleList prenant en paramètre un entier sizeOfContent strictement positif.
- * La fonction allouera dynamiquement une variable de type doubleList dont le tableau de caractère contient la chaine de caractère vide, mais pouvant contenir jusqu'à sizeOfContent caractères (en comptant le caractère de fin de chaine). Tous les champs doivent être alloués dynamiquement de manière à former une liste doublement chainée contenant un seul élément. 
+ * La fonction allouera dynamiquement une variable de type doubleList 
+ * dont le tableau de caractère contient la chaine de caractère vide, 
+ * mais pouvant contenir jusqu'à sizeOfContent caractères (en comptant le caractère de fin de chaine). 
+ * Tous les champs doivent être alloués dynamiquement de manière à former une liste doublement chainée 
+ * contenant un seul élément. 
  * La fonction renverra l'adresse de la  zone mémoire nouvellement allouée.
  * Traiter les cas d'erreur sévèrement.
  **/ 
 
-/*
-Define the function createDoubleList taking as parameter a strictly positive integer sizeOfContent.
-
-The function will dynamically allocate a variable of type doubleList whose character array contains
-the empty string, but can contain up to sizeOfContent characters (including the end character
-of the string). All fields must be allocated dynamically so as to form a doubly linked list containing
-a single element. The function will return the address of the newly allocated memory.
-
-Handle error cases severely.
-*/
-
-doubleList* createDoubleList(unsigned int sizeOfContent){
+doubleList* createDoubleList(uint sizeOfContent){
     if(!sizeOfContent){
         fprintf(stderr,"error argument!\n");
         exit(EXIT_FAILURE);
@@ -31,8 +25,7 @@ doubleList* createDoubleList(unsigned int sizeOfContent){
         fprintf(stderr,"error allocation memory!!!\n");
         exit(EXIT_FAILURE);
     }
-
-    list->content=malloc(sizeOfContent*sizeof(char*));
+    list->content=malloc(sizeOfContent*sizeof(char));
     if(!list->content){
         fprintf(stderr,"error allocation memory(again)!!!\n");
         exit(EXIT_FAILURE);
@@ -44,62 +37,58 @@ doubleList* createDoubleList(unsigned int sizeOfContent){
 
 /**
  * Définir la fonction createDoubleStack prenant en paramètre un entier sizeOfContent strictement positif.
- * La fonction allouera dynamiquement une variable de type doubleStack correspondant à une file à double entrée vide, mais dont les éléments seront en suite de taille sizeOfContent.
+ * La fonction allouera dynamiquement une variable de type doubleStack correspondant à une file à double entrée vide, 
+ * mais dont les éléments seront en suite de taille sizeOfContent.
  * Traiter les cas d'erreur sévèrement.
  **/
 
-/*
-Define the function createDoubleStack taking as parameter a strictly positive integer sizeOfContent.
-
-The function will dynamically allocate a variable of type doubleStack corresponding to an empty double
-entry queue, but whose elements will be of sizeOfContent.
-
-Handle error cases severely.
-*/
-
 doubleStack* createDoubleStack(unsigned int sizeOfContent){
+    if(sizeOfContent==0){
+        fprintf(stderr,"error argument!!!\n");
+        exit(EXIT_FAILURE);
+    }
+    doubleStack* stack=(doubleStack*)malloc(sizeof(doubleStack));
+    if(!stack){
+        fprintf(stderr,"error allocation memory!\n");
+        exit(EXIT_FAILURE);
+    }
+    stack->end=NULL;
+    stack->start=NULL;
+    stack->sizeOfContent=sizeOfContent;
+    return stack;
 }
 
 /**
  * Définir la fonction freeDoubleStack prenant en paramètre l'adresse d'un doubleStack
- * et libérant la mémoire prise par cette variable, y compris l'ensemble de la mémoire occupée par la doubleList correspondante.
- * Attention à bien tout désallouer correctement. Comme d'habitude, votre fonction doit fonctionner même si la mémoire n'est que partiellement allouée.
+ * et libérant la mémoire prise par cette variable, y compris l'ensemble de la mémoire 
+ * occupée par la doubleList correspondante.
+ * Attention à bien tout désallouer correctement. 
+ * Comme d'habitude, votre fonction doit fonctionner même si la mémoire n'est que partiellement allouée.
  **/
 
-/*
-Define the function freeDoubleStack taking as parameter the address of a doubleStack
-and freeing the memory taken by this variable, including all the memory occupied by the corresponding
-doubleList.
-
-Be careful to deallocate everything correctly. As usual, your function must work even if the memory
-is only partially allocated.
-*/
-
 void freeDoubleStack(doubleStack* p) {
+    while(p->start){
+        doubleStack* next=p->start->next;
+        free(p->sizeOfContent);
+        free(p->start);
+        p->start=next;
+    }
+    free(p);
 }
 
 
 /**
- * Définir la fonction add prenant en paramètre l'adresse d'un doubleStack, une chaine de caractères content qui doit pouvoir être contenue dans une case de la pile à deux entrées, et une variable de type endPoint qui indiquera si l'on doit ajouter l'élément au début ou à la fin de la file.
+ * Définir la fonction add prenant en paramètre l'adresse d'un doubleStack,
+ *  une chaine de caractères content qui doit pouvoir être contenue dans une case de la pile à deux entrées,
+ *  et une variable de type endPoint qui indiquera si l'on doit ajouter l'élément au début ou à la fin de la file.
  * La fonction devra ajouter un élément au début ou à la fin de la file contentant le contenu content.
  * Traiter les cas d'erreur sévèrement.
  * Vous avez le droit d'utiliser les fonctions de la bibliothèque string.h, notamment les fonctions strlen et strcpy.
 **/
 
-/*
-Define the add function taking as parameters the address of a doubleStack, a string content
-which must be contained in a cell of the stack with two entries, and a variable of type endPoint
-which will indicate if we must add the element at the beginning or at the end of the queue.
 
-The function must add an element at the beginning or at the end of the queue containing the content.
+void add(doubleStack* p, char* content, endPoint extremity){
 
-Handle error cases severely.
-
-You are allowed to use the functions of the string.h library, especially the strlen and strcpy functions.
-*/
-
-void add(doubleStack* p, char* content, endPoint extremity)
-{
 }
 
 /**

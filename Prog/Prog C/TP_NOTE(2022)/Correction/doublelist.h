@@ -3,7 +3,7 @@
 
 
 /*Définir les types structurés doubleList et doubleStack. 
-
+ 
 Le type doubleList permettra d'implémenter des listes doublement chainées de chaines de caractères. Un élément de ce type devra donc contenir deux pointeurs, appelés "prev" et "next", vers les éléments suivant et précédent, et un pointeur "content" vers un tableau de caractères (char) alloué dynamiquement.
 
 Le type doubleStack devra contenir des pointeurs vers les deux extrémités "start" et "end" d'une liste doublement chainée comme définie ci-dessus. Il devra également contenir un entier non signé "sizeOfContent".
