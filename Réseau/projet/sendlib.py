@@ -34,14 +34,15 @@ def smtp_connect(host, port, secure, verbose):
     Returns:
         - s (socket): The socket connected to the SMTP server.
     """
+    
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+    s.connect((host,port))
 
     if secure==True:
         context = ssl.create_default_context()
         s= context.wrap_socket(s, server_hostname=host)
 
-    s.connect((host,port))
 
     if verbose==True:
         debug= s.recv(MAXLINE).decode()
@@ -65,19 +66,23 @@ def smtp_hello(s, verbose):
     """
     ok = False
     ans = ""
-    s.sendall(f"EHLO  {DOMAIN} \r\n".encode("utf-8"))
-    
+    s.sendall(f"EHLO  {DOMAIN}\r\n".encode("utf-8"))
     ans=(s.recv(MAXLINE).decode("utf-8")).split("\n")
-    print(ans)
+    if (verbose):
+        print(f"Reception: {ans}")
+    
     if (ans[0].startswith("220")):
         ans.pop(0)
     ans=''.join(ans)
+    
     if ans.startswith("250"):
         ok=True
-    
-    if verbose==True:
-        res=(f"error debug {ans} ")
-        print(res)
+        if(verbose):
+            print("EHLO success")
+    else:
+        if (verbose):
+            res=(f"error debug {ans} ")
+            print(res)
 
     return ok, ans
 
@@ -100,7 +105,20 @@ def smtp_auth(s, login, password, verbose):
     """
     ok = False
     ans = ""
-    # ...
+    data = f"{login}\x00{password}"
+
+    s.sendall(f"AUTH PLAIN {data}\r\n".encode("utf-8"))
+    ans = s.recv(MAXLINE).decode("utf-8")
+    if (verbose):
+        print(f"Reception: {ans}")
+
+    if not ans.startswith("235"):
+        if verbose:
+            print(f"Authentication error: {ans}")
+    else:
+        ok = True
+        if verbose:
+            print("Authentication success.")
     return ok, ans
 
 ###############################################
@@ -119,7 +137,20 @@ def smtp_noop(s, verbose):
     """
     ok = False
     ans = ""
-    # ...
+    s.sendall(f"NOOP\r\n".encode("utf-8"))
+    
+    ans=(s.recv(MAXLINE).decode("utf-8"))
+    if (verbose):
+        print(f"Reception: {ans}")
+
+    if ans.startswith("250"):
+        ok=True
+        if(verbose):
+            print("NOOP success!")
+    else:
+        if (verbose):
+            print("NOOP failed!")
+
     return ok, ans
 
 ###############################################
@@ -139,7 +170,26 @@ def smtp_send(s, msg, verbose):
     """
     ok = False
     ans = ""
-    # ...
+    message = (
+        f"From: {msg['From']}\r\n"
+        f"To: {msg['To']}\r\n"
+        f"Subject: {msg['Subject']}\r\n"
+        f"Date: {msg['Date']}\r\n\r\n"
+        f"{msg.get_payload()}\r\n"
+    )
+    
+    s.sendall(message.encode("utf-8"))
+    ans = s.recv(MAXLINE).decode("utf-8").split("\n")
+    if ans[0].startswith("220"):
+        ans.pop(0)
+    ans = ''.join(ans)
+
+    if ans.startswith("250"):
+        ok = True
+
+    if verbose:
+        print(f"Server response: {ans}")
+        
     return ok, ans
 
 ###############################################
@@ -159,7 +209,20 @@ def smtp_quit(s, verbose):
     """
     ok = False
     ans = ""
-    # ...
+    s.sendall(f"QUIT\r\n".encode("utf-8"))
+    
+    ans = s.recv(MAXLINE).decode("utf-8").split("\n")
+    if ans[0].startswith("220"):
+        ans.pop(0)
+    ans = ''.join(ans)
+    
+    if ans.startswith("250"):
+        ok = True
+    
+    if verbose:
+        res=(f"error: {ans} ")
+        print(res)
+
     return ok, ans
 
 ### EOF
